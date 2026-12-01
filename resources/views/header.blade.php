@@ -5,13 +5,13 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Bengkel Pintar</title>
+  <title>{{ $appSetting->nama_usaha ?? 'Bengkel Pintar' }}</title>
   <meta content="" name="description">
   <meta content="" name="keywords">
 
   <!-- Favicons -->
-  <link href="{{ asset('assets/img/motor-logo.svg') }}" rel="icon">
-  <link href="{{ asset('assets/img/motor-logo.svg') }}" rel="apple-touch-icon">
+  <link href="{{ !empty($appSetting->ikon) ? asset($appSetting->ikon) : asset('assets/img/motor-logo.svg') }}" rel="icon">
+  <link href="{{ !empty($appSetting->ikon) ? asset($appSetting->ikon) : asset('assets/img/motor-logo.svg') }}" rel="apple-touch-icon">
 
   <!-- Google Fonts -->
   <link href="https://fonts.gstatic.com" rel="preconnect">
@@ -28,25 +28,6 @@
 
   <!-- Template Main CSS File -->
   <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
-
-  <!-- Ultra 3D Theme CSS -->
-  <link href="{{ asset('assets/css/ultra-3d-theme.css?v=3') }}" rel="stylesheet">
-  
-  <style>
-    @media print {
-      #header, #sidebar, .footer, .no-print, .back-to-top {
-        display: none !important;
-      }
-      #main.main {
-        margin-left: 0 !important;
-        padding: 20px !important;
-      }
-      .card {
-        box-shadow: none !important;
-        border: 1px solid #000 !important;
-      }
-    }
-  </style>
 </head>
 
 <body>
@@ -60,42 +41,99 @@
   ?>
   <!-- ======= Header ======= -->
   <header id="header" class="header fixed-top d-flex align-items-center">
+
     <div class="d-flex align-items-center justify-content-between">
       <a href="/home" class="logo d-flex align-items-center">
-        <img src="{{ asset('assets/img/motor-logo.svg') }}" alt="">
-        <span class="d-none d-lg-block">Bengkel Pintar</span>
+        <img src="{{ !empty($appSetting->logo) ? asset($appSetting->logo) : asset('assets/img/motor-logo.svg') }}" alt="">
+        <span class="d-none d-lg-block">{{ $appSetting->nama_usaha ?? 'Bengkel Pintar' }}</span>
       </a>
       <i class="bi bi-list toggle-sidebar-btn"></i>
     </div><!-- End Logo -->
 
+    <div class="search-bar">
+      <form class="search-form d-flex align-items-center" method="GET" action="{{ url()->current() }}">
+        <input type="text" name="q" placeholder="Search" title="Enter search keyword">
+        <button type="submit" title="Search"><i class="bi bi-search"></i></button>
+      </form>
+    </div><!-- End Search Bar -->
+
     <nav class="header-nav ms-auto">
       <ul class="d-flex align-items-center">
+
+        <li class="nav-item d-block d-lg-none">
+          <a class="nav-link nav-icon search-bar-toggle" href="#">
+            <i class="bi bi-search"></i>
+          </a>
+        </li><!-- End Search Icon-->
+
+        <li class="nav-item dropdown">
+          <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown">
+            <i class="bi bi-bell"></i>
+            <span class="badge bg-primary badge-number">0</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow notifications">
+            <li class="dropdown-header">
+              Tidak ada notifikasi baru
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li class="notification-item">
+              <i class="bi bi-info-circle text-primary"></i>
+              <div>
+                <h4>Info</h4>
+                <p>Belum ada notifikasi</p>
+                <p>-</p>
+              </div>
+            </li>
+          </ul>
+        </li><!-- End Notification Nav -->
+
+        <li class="nav-item dropdown">
+          <a class="nav-link nav-icon" href="#" data-bs-toggle="dropdown">
+            <i class="bi bi-chat-left-text"></i>
+            <span class="badge bg-success badge-number">0</span>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow messages">
+            <li class="dropdown-header">
+              Tidak ada pesan baru
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li class="message-item">
+              <a href="#">
+                <div>
+                  <h4>Inbox</h4>
+                  <p>Belum ada pesan</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </li><!-- End Messages Nav -->
+
         <li class="nav-item dropdown pe-3">
           <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#" data-bs-toggle="dropdown">
-            <img src="{{ $fotoUrl }}" alt="Profile" width="40" height="40" class="rounded-circle border border-2 border-warning p-0" style="object-fit: cover;">
-            <span class="d-none d-md-block dropdown-toggle ps-2 text-white">{{ session('u', 'Pengguna') }}</span>
+            <img src="{{ $fotoUrl }}" alt="Profile" class="rounded-circle" style="object-fit: cover;">
+            <span class="d-none d-md-block dropdown-toggle ps-2">{{ session('u', 'Pengguna') }}</span>
           </a>
 
           <ul class="dropdown-menu dropdown-menu-end dropdown-menu-arrow profile">
-            <li class="dropdown-header profile-dropdown-header">
-              <img src="{{ $fotoUrl }}" alt="Profile" class="profile-dropdown-img">
-              <div>
-                <h6>{{ session('u', 'Pengguna') }}</h6>
-                <span>Akun Pengguna</span>
-              </div>
+            <li class="dropdown-header">
+              <h6>{{ session('u', 'Pengguna') }}</h6>
+              <span>{{ session('role', 'Akun Pengguna') }}</span>
             </li>
-            <li>
-              <hr class="dropdown-divider">
-            </li>
+            <li><hr class="dropdown-divider"></li>
             <li>
               <a class="dropdown-item d-flex align-items-center" href="/profil">
                 <i class="bi bi-person"></i>
                 <span>Profil Saya</span>
               </a>
             </li>
+            <li><hr class="dropdown-divider"></li>
             <li>
-              <hr class="dropdown-divider">
+              <a class="dropdown-item d-flex align-items-center" href="/setting">
+                <i class="bi bi-gear"></i>
+                <span>Pengaturan Usaha</span>
+              </a>
             </li>
+            <li><hr class="dropdown-divider"></li>
             <li>
               <a class="dropdown-item d-flex align-items-center" href="/logout">
                 <i class="bi bi-box-arrow-right"></i>
@@ -103,7 +141,9 @@
               </a>
             </li>
           </ul>
-        </li>
+        </li><!-- End Profile Nav -->
+
       </ul>
     </nav><!-- End Icons Navigation -->
+
   </header><!-- End Header -->

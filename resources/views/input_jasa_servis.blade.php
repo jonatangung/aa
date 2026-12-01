@@ -3,8 +3,8 @@
 @section('content')
 {{-- Halaman form tambah jasa servis baru. Data dikirim ke JasaServisController method simpanJasaServis() --}}
 
-    <div class="card shadow-sm border-0 border-top border-warning border-3">
-        <div class="card-header bg-white py-3">
+    <div class="card shadow-sm">
+        <div class="card-header">
             <h5 class="card-title mb-0">Tambah Jasa Servis</h5>
         </div>
 
@@ -33,8 +33,8 @@
                 </div>
 
                 <div class="col-12 d-flex gap-2 mt-2">
-                    <button class="btn btn-warning text-white fw-semibold rounded-pill" type="submit"><i class="bi bi-check-lg-circle"></i> Simpan</button>
-                    <a href="/jasa-servis" class="btn btn-outline-secondary rounded-pill"><i class="bi bi-arrow-left"></i> Kembali</a>
+                    <button class="btn btn-warning" type="submit"><i class="bi bi-check-lg-circle"></i> Simpan</button>
+                    <a href="/jasa-servis" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Kembali</a>
                 </div>
             </form>
         </div>

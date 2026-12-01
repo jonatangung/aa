@@ -3,8 +3,8 @@
 @section('content')
 {{-- Halaman kelola stok barang (masuk & keluar). Data $supplierData dan $selectedBarang dikirim dari StokBarangController method inputStokBarang() --}}
 
-    <div class="card shadow-sm border-0 border-top border-warning border-3">
-        <div class="card-header bg-white py-3">
+    <div class="card shadow-sm">
+        <div class="card-header">
             <h5 class="card-title mb-0">Kelola Stok Barang</h5>
         </div>
 
@@ -32,7 +32,7 @@
                 </div>
 
                 <div class="col-12">
-                    <button type="submit" class="btn btn-warning text-white fw-semibold rounded-pill w-100"><i class="bi bi-search"></i> Pilih</button>
+                    <button type="submit" class="btn btn-warning w-100"><i class="bi bi-search"></i> Pilih</button>
                 </div>
             </form>
 
@@ -40,7 +40,7 @@
                 {{-- $selectedBarang = data barang yang dipilih, ditampilkan form stok keluar --}}
                 <div class="row g-3">
                     <div class="col-12">
-                        <div class="card shadow-sm border-0 border-top border-warning border-3 h-100"><div class="card-body">
+                        <div class="card shadow-sm h-100"><div class="card-body">
                             <h6 class="d-flex align-items-center gap-2 mb-3"><i class="bi bi-box-arrow-up text-danger"></i> Stok Keluar</h6>
                             <form action="/stok-barang_keluar/{{ $selectedBarang->id }}" method="POST" class="row g-3">
                                 @csrf
@@ -61,7 +61,7 @@
                                 </div>
 
                                 <div class="col-12">
-                                    <button type="submit" class="btn btn-danger rounded-pill w-100"><i class="bi bi-check-lg-circle"></i> Simpan Keluar</button>
+                                    <button type="submit" class="btn btn-danger w-100"><i class="bi bi-check-lg-circle"></i> Simpan Keluar</button>
                                 </div>
                             </form>
                         </div>
@@ -69,7 +69,7 @@
                     </div>
                 </div>
 
-                <a href="/stok-barang" class="btn btn-outline-secondary rounded-pill mt-3"><i class="bi bi-arrow-left"></i> Kembali</a>
+                <a href="/stok-barang" class="btn btn-secondary mt-3"><i class="bi bi-arrow-left"></i> Kembali</a>
             <?php } ?>
         </div>
     </div>

@@ -6,14 +6,14 @@
     <?php $canWrite = \App\Support\RolePermission::boleh('write:pembayaran'); ?>
     <?php $canExport = \App\Support\RolePermission::boleh('export:pembayaran'); ?>
 
-    <div class="card shadow-sm border-0 border-top border-warning border-3">
-        <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between flex-wrap gap-2">
+    <div class="card shadow-sm">
+        <div class="card-header d-flex align-items-center justify-content-between flex-wrap gap-2">
             <h5 class="card-title mb-0">Pembayaran</h5>
             <div class="d-flex gap-2 flex-wrap no-print">
-                <button type="button" class="btn btn-outline-primary btn-sm rounded-pill" onclick="window.print()"><i class="bi bi-printer"></i> Print</button>
+                <button type="button" class="btn btn-outline-primary btn-sm" onclick="window.print()"><i class="bi bi-printer"></i> Print</button>
                 <?php if ($canExport) { ?>
-                <a href="/pembayaran/pdf" target="_blank" class="btn btn-outline-danger btn-sm rounded-pill"><i class="bi bi-file-earmark-pdf"></i> PDF</a>
-                <a href="/pembayaran/excel" class="btn btn-outline-success btn-sm rounded-pill"><i class="bi bi-file-earmark-excel"></i> Excel</a>
+                <a href="/pembayaran/pdf" target="_blank" class="btn btn-outline-danger btn-sm"><i class="bi bi-file-earmark-pdf"></i> PDF</a>
+                <a href="/pembayaran/excel" class="btn btn-outline-success btn-sm"><i class="bi bi-file-earmark-excel"></i> Excel</a>
                 <?php } ?>
             </div>
         </div>
@@ -22,7 +22,7 @@
             {{-- Tabel daftar pembayaran --}}
             <div class="table-responsive">
                 <table class="table table-hover align-middle datatable">
-                    <thead class="table-light">
+                    <thead>
                         <tr>
                             <th class="text-center">No</th>
                             <th>No Pembayaran</th>
@@ -57,14 +57,14 @@
                                 <td>{{ $value->daftar_jasa }}</td>
                                 <td>{{ $value->tanggal }}</td>
                                 <td class="text-end fw-bold">Rp{{ number_format($value->jumlah_bayar, 0, ',', '.') }}</td>
-                                <td><span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info-subtle px-3 py-2">{{ ucfirst($value->metode) }}</span></td>
+                                <td><span class="badge bg-info px-3 py-2">{{ ucfirst($value->metode) }}</span></td>
                                 <td class="text-center">
                                     <div class="d-inline-flex gap-1 align-items-center">
                                         <?php if ($canWrite) { ?>
-                                        <a href="/edit_pembayaran/{{ $value->id }}" class="btn btn-warning text-white fw-semibold btn-sm rounded-3" title="Edit"><i class="bi bi-pencil-square"></i></a>
+                                        <a href="/edit_pembayaran/{{ $value->id }}" class="btn btn-warning btn-sm" title="Edit"><i class="bi bi-pencil-square"></i></a>
                                         <form action="/hapus_pembayaran/{{ $value->id }}" method="POST" class="d-inline">
                                             @csrf
-                                            <button type="submit" class="btn btn-danger btn-sm rounded-3" title="Hapus"><i class="bi bi-trash"></i></button>
+                                            <button type="submit" class="btn btn-danger btn-sm" title="Hapus"><i class="bi bi-trash"></i></button>
                                         </form>
                                         <?php } ?>
                                     </div>

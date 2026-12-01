@@ -15,26 +15,19 @@ class JasaServisExport implements FromCollection, WithHeadings
     }
 
     //----- collection(): mengubah data database menjadi baris-baris Excel
-    //----- number_format: format harga menjadi Rupiah (misal: Rp50.000)
-    //----- is_active 1/0 diubah jadi teks Aktif/Tidak Aktif
     public function collection(): Collection
     {
         $data = [];
         $no = 1;
 
         foreach ($this->rows as $row) {
-            $status = 'Tidak Aktif';
-            if ($row->is_active == 1) {
-                $status = 'Aktif';
-            }
-
             $data[] = [
-                $no, //----- No urut
-                $row->kode_jasa, //----- Kode Jasa (misal: JS_001)
-                $row->nama_jasa, //----- Nama Jasa
-                'Rp' . number_format($row->harga, 0, ',', '.'), //----- Harga diformat Rupiah
-                $row->estimasi_menit, //----- Estimasi pengerjaan (menit)
-                $status, //----- Status aktif/tidak
+                $no,
+                $row->kode_jasa,
+                $row->nama_jasa,
+                'Rp' . number_format($row->harga, 0, ',', '.'),
+                $row->estimasi_menit,
+                $row->deskripsi,
             ];
             $no++;
         }
@@ -51,7 +44,7 @@ class JasaServisExport implements FromCollection, WithHeadings
             'Nama Jasa',
             'Harga',
             'Estimasi Menit',
-            'Status',
+            'Deskripsi',
         ];
     }
 }

@@ -129,13 +129,24 @@
         </li>
         <?php } ?>
 
-        <?php if ($canView('pengguna')) { ?>
+        <?php if ($canView('pengguna') || in_array($role, ['admin', 'owner'], true)) { ?>
         <li class="nav-heading">Pengaturan</li>
+        <?php } ?>
 
+        <?php if ($canView('pengguna')) { ?>
         <li class="nav-item">
             <a class="<?= $navClass(['pengguna', 'pengguna/*', 'tambah_users', 'tambah_users/*', 'edit_users/*']) ?>" href="/pengguna">
                 <i class="bi bi-people"></i>
                 <span>Manajemen Pengguna</span>
+            </a>
+        </li>
+        <?php } ?>
+
+        <?php if (in_array($role, ['admin', 'owner'], true)) { ?>
+        <li class="nav-item">
+            <a class="<?= $navClass(['setting']) ?>" href="/setting">
+                <i class="bi bi-sliders"></i>
+                <span>Pengaturan Usaha</span>
             </a>
         </li>
         <?php } ?>

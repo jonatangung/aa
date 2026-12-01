@@ -1,67 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LOGIN</title>
-    <link href="{{ asset('assets/img/motor-logo.svg') }}" rel="icon">
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/vendor/bootstrap/css/bootstrap.min.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('assets/vendor/bootstrap-icons/bootstrap-icons.css') }}">
-
-    <!-- Ultra 3D Theme CSS -->
-    <link href="{{ asset('assets/css/ultra-3d-theme.css?v=2') }}" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Login - Bengkel Pintar</title>
+  <link href="{{ asset('assets/img/motor-logo.svg') }}" rel="icon">
+  <link href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+  <link href="{{ asset('assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ asset('assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
 </head>
-<body class="auth-page" style="background:#0f172a url('{{ asset('assets/img/motor-bg.svg') }}') center / 420px no-repeat fixed;">
+<body>
 
-    {{-- Halaman login. Form dikirim ke LoginController method aksilogin() --}}
-    <div class="container d-flex justify-content-center align-items-center min-vh-100">
+  {{-- Halaman login. Form dikirim ke LoginController method aksilogin() --}}
+  <main>
+    <div class="container">
+      <section class="section register min-vh-100 d-flex flex-column align-items-center justify-content-center py-4">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center justify-content-center">
 
-        <div class="row justify-content-center w-100">
-            <div class="col-md-5 col-lg-4">
-                <div class="auth-card card shadow-sm border-0 border-top border-warning border-3">
-                    <div class="card-body">
+              <div class="d-flex justify-content-center py-4">
+                <a href="/" class="logo d-flex align-items-center w-auto">
+                  <img src="{{ asset('assets/img/motor-logo.svg') }}" alt="">
+                  <span class="d-none d-lg-block">Bengkel Pintar</span>
+                </a>
+              </div>
 
-                        <div class="text-center mb-4">
-                            <img src="{{ asset('assets/img/motor-logo.svg') }}" alt="Logo" height="64">
-                            <h2 class="fw-bold mt-3 mb-1">LOGIN</h2>
-                            <p class="text-white-50 small mb-0">Bengkel Pintar</p>
-                        </div>
+              <div class="card mb-3">
+                <div class="card-body">
+                  <div class="pt-4 pb-2">
+                    <h5 class="card-title text-center pb-0 fs-4">Login to Your Account</h5>
+                    <p class="text-center small">Enter your username & password to login</p>
+                  </div>
 
-                        <form method="POST" action="/login">
-                            @csrf
-
-                            <div class="mb-3">
-                                <label for="name" class="form-label fw-semibold">Username</label>
-                                <div class="input-group">
-                                    <span class="input-group-text"><i class="bi bi-person"></i></span>
-                                    <input type="text" name="u" id="name" class="form-control" required placeholder="Masukkan username">
-                                </div>
-                            </div>
-
-                            <div class="mb-4">
-                                <label for="password" class="form-label fw-semibold">Password</label>
-                                <div class="input-group">
-                                    <span class="input-group-text"><i class="bi bi-lock"></i></span>
-                                    <input type="password" name="p" id="password" class="form-control" required placeholder="Masukkan password">
-                                </div>
-                            </div>
-
-                            <button type="submit" class="btn btn-warning text-white fw-semibold rounded-pill w-100 mb-2 py-2">
-                                <i class="bi bi-box-arrow-in-right"></i> Login
-                            </button>
-
-                            <a href="/girasya" class="btn btn-outline-secondary rounded-pill w-100 py-2 fw-semibold">
-                                <i class="bi bi-person-plus"></i> Register
-                            </a>
-
-                        </form>
-
+                  <form class="row g-3 needs-validation" method="POST" action="/login" novalidate>
+                    @csrf
+                    <div class="col-12">
+                      <label for="yourUsername" class="form-label">Username</label>
+                      <div class="input-group has-validation">
+                        <span class="input-group-text" id="inputGroupPrepend"><i class="bi bi-person"></i></span>
+                        <input type="text" name="u" class="form-control" id="yourUsername" required>
+                        <div class="invalid-feedback">Please enter your username.</div>
+                      </div>
                     </div>
+
+                    <div class="col-12">
+                      <label for="yourPassword" class="form-label">Password</label>
+                      <input type="password" name="p" class="form-control" id="yourPassword" required>
+                      <div class="invalid-feedback">Please enter your password!</div>
+                    </div>
+
+                    <div class="col-12">
+                      <button class="btn btn-primary w-100" type="submit">Login</button>
+                    </div>
+                    <div class="col-12">
+                      <p class="small mb-0">Don't have account? <a href="/girasya">Create an account</a></p>
+                    </div>
+                  </form>
+
                 </div>
+              </div>
+
             </div>
+          </div>
         </div>
-
+      </section>
     </div>
+  </main>
 
+  <script src="{{ asset('assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/js/main.js') }}"></script>
 </body>
 </html>

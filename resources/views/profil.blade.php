@@ -1,10 +1,10 @@
-@extends('template')
+﻿@extends('template')
 
 @section('content')
 {{-- Halaman pengaturan profil. Data $user dikirim dari ProfilController method profil(), form dikirim ke method updateProfil() --}}
 
-    <div class="card shadow-sm border-0 border-top border-warning border-3">
-        <div class="card-header bg-white py-3">
+    <div class="card shadow-sm">
+        <div class="card-header">
             <h5 class="card-title mb-0">Pengaturan Profil</h5>
         </div>
 
@@ -50,14 +50,15 @@
                     </div>
 
                     <div class="col-12 d-flex gap-2 mt-2">
-                        <button type="submit" class="btn btn-warning text-white fw-semibold rounded-pill"><i class="bi bi-check-lg-circle"></i> Simpan Profil</button>
-                        <a href="/home" class="btn btn-outline-secondary rounded-pill"><i class="bi bi-arrow-left"></i> Kembali</a>
+                        <button type="submit" class="btn btn-warning"><i class="bi bi-check-lg-circle"></i> Simpan Profil</button>
+                        <a href="/home" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Kembali</a>
                     </div>
                 </form>
             <?php } else { ?>
-                <p class="text-white-50 mb-0">Data profil tidak ditemukan.</p>
+                <p class="text-muted mb-0">Data profil tidak ditemukan.</p>
             <?php } ?>
         </div>
     </div>
 
 @endsection
+

@@ -32,6 +32,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/logout', 'App\Http\Controllers\LoginController@logout');
     Route::get('/profil', 'App\Http\Controllers\ProfilController@profil');
     Route::post('/profil', 'App\Http\Controllers\ProfilController@updateProfil');
+    Route::get('/setting', 'App\Http\Controllers\SettingController@index');
+    Route::post('/setting', 'App\Http\Controllers\SettingController@update');
 });
 
 // =============================

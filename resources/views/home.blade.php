@@ -8,153 +8,158 @@
         $canView = fn (string $resource) => \App\Support\RolePermission::boleh('view:' . $resource, $role);
     ?>
 
-    {{-- Card judul dashboard --}}
-    <div class="dashboard-title-card card shadow-sm border-0 mb-3 no-print">
-        <div class="card-body py-3 px-4 d-flex align-items-center">
-            <div class="dashboard-title-card__icon me-3">
-                <i class="bi bi-speedometer2"></i>
-            </div>
-            <div>
-                <h1 class="dashboard-title-card__text mb-0">Dashboard Bengkel Pintar</h1>
-                <small class="text-white-50">Panel kendali operasional bengkel</small>
-            </div>
-        </div>
+    <div class="pagetitle">
+      <h1>Dashboard</h1>
+      <nav>
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="/home">Home</a></li>
+          <li class="breadcrumb-item active">Dashboard</li>
+        </ol>
+      </nav>
     </div>
 
-    {{-- Card sapaan selamat datang --}}
-    <div class="dashboard-welcome-card card shadow-sm border-0 mb-4 no-print">
-        <div class="card-body py-3 px-4 d-flex align-items-center justify-content-between flex-wrap gap-2">
-            <div class="d-flex align-items-center">
-                <div class="dashboard-welcome-card__icon me-3">
-                    <i class="bi bi-emoji-smile"></i>
-                </div>
-                <div>
-                    <span class="text-white fw-semibold">Selamat datang, {{ session('u') }}</span>
-                    <span class="badge bg-warning text-dark ms-2 rounded-pill">{{ $role }}</span>
-                </div>
-            </div>
-            <small class="text-white-50"><i class="bi bi-calendar3 me-1"></i>{{ now()->locale('id')->translatedFormat('l, d F Y') }}</small>
+    <section class="section dashboard">
+      <div class="row">
+        <div class="col-12">
+          <div class="alert alert-primary d-flex justify-content-between align-items-center flex-wrap gap-2">
+            <div>Selamat datang, <strong>{{ session('u') }}</strong> <span class="badge bg-secondary ms-1">{{ $role }}</span></div>
+            <small class="text-muted"><i class="bi bi-calendar3 me-1"></i>{{ now()->locale('id')->translatedFormat('l, d F Y') }}</small>
+          </div>
         </div>
-    </div>
+      </div>
 
-    {{-- Card ajakan khusus tamu: mengajak pengunjung mendukung bisnis bengkel --}}
+      <?php if (in_array($role, ['admin', 'owner'], true)) { ?>
+      <div class="row">
+        <div class="col-12">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title">Informasi Usaha</h5>
+              <div class="row">
+                <div class="col-md-4">
+                  <div class="text-muted small">Nama Usaha</div>
+                  <div class="fw-bold">{{ $appSetting->nama_usaha ?? '-' }}</div>
+                </div>
+                <div class="col-md-4">
+                  <div class="text-muted small">Nama Pemilik</div>
+                  <div class="fw-bold">{{ $appSetting->nama_pemilik ?? '-' }}</div>
+                </div>
+                <div class="col-md-4">
+                  <div class="text-muted small">Alamat</div>
+                  <div class="fw-bold">{{ $appSetting->alamat ?? '-' }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <?php } ?>
+
+    {{-- Card ajakan khusus tamu --}}
     <?php if ($role === 'tamu') { ?>
-    <div class="guest-cta-card card shadow-sm border-0 mb-4 no-print">
-        <div class="card-body p-4">
-            <div class="d-flex align-items-start">
-                <div class="guest-cta-card__icon me-3">
-                    <i class="bi bi-heart-fill"></i>
-                </div>
-                <div class="flex-grow-1">
-                    <h5 class="mb-2 fw-bold">
-                        <i class="bi bi-stars me-1 text-warning"></i>Dukung Bengkel Pintar
-                    </h5>
-                    <p class="text-white-50 mb-2">
-                        Setiap servis yang Anda percayakan adalah bentuk dukungan nyata bagi bengkel lokal kami.
-                        Kami berkomitmen memberikan perawatan kendaraan yang jujur, berkualitas, dan transparan —
-                        karena kepercayaan Anda adalah modal terbesar kami.
-                    </p>
-                    <div class="d-flex flex-wrap gap-2 mb-3">
-                        <span class="badge rounded-pill px-3 py-2" style="background: rgba(16,185,129,.15); color:#34d399; border:1px solid rgba(16,185,129,.3);">
-                            <i class="bi bi-shield-check me-1"></i>Bergaransi
-                        </span>
-                        <span class="badge rounded-pill px-3 py-2" style="background: rgba(59,130,246,.15); color:#60a5fa; border:1px solid rgba(59,130,246,.3);">
-                            <i class="bi bi-tag me-1"></i>Harga Transparan
-                        </span>
-                        <span class="badge rounded-pill px-3 py-2" style="background: rgba(245,158,11,.15); color:#fbbf24; border:1px solid rgba(245,158,11,.3);">
-                            <i class="bi bi-lightning-charge me-1"></i>Pengerjaan Cepat
-                        </span>
-                    </div>
-                    <a href="/laporan-servis" class="btn btn-warning text-dark fw-semibold rounded-pill px-4 py-2">
-                        <i class="bi bi-search me-1"></i>Cek Status Servis Anda
-                    </a>
-                </div>
+    <div class="row">
+      <div class="col-12">
+        <div class="card info-card">
+          <div class="card-body">
+            <h5 class="card-title">Dukung Bengkel Pintar</h5>
+            <p class="text-muted">Setiap servis yang Anda percayakan adalah bentuk dukungan nyata bagi bengkel lokal kami. Kami berkomitmen memberikan perawatan kendaraan yang jujur, berkualitas, dan transparan.</p>
+            <div class="mb-3">
+              <span class="badge bg-success me-1">Bergaransi</span>
+              <span class="badge bg-info me-1">Harga Transparan</span>
+              <span class="badge bg-warning text-dark">Pengerjaan Cepat</span>
             </div>
+            <a href="/laporan-servis" class="btn btn-primary btn-sm"><i class="bi bi-search me-1"></i>Cek Status Servis Anda</a>
+          </div>
         </div>
+      </div>
     </div>
     <?php } ?>
 
     {{-- Ringkasan Statistik KPI --}}
     <?php if (collect($kpi)->contains(fn ($v) => $v !== null)) { ?>
-    <div class="row no-print mb-4">
+    <div class="row">
         <?php if ($kpi['pendapatan_hari_ini'] !== null) { ?>
-        <div class="col-6 col-xl-3 mb-3">
-            <div class="card kpi-card h-100">
-                <div class="card-body d-flex align-items-center">
-                    <div class="kpi-icon kpi-icon-gold">
-                        <i class="bi bi-cash-stack"></i>
-                    </div>
-                    <div class="ms-3 overflow-hidden">
-                        <small class="text-white-50 d-block text-truncate">Pendapatan Hari Ini</small>
-                        <h4 class="mb-0 text-white fw-bold">Rp {{ number_format($kpi['pendapatan_hari_ini'], 0, ',', '.') }}</h4>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <div class="card info-card sales-card">
+            <div class="card-body">
+              <h5 class="card-title">Pendapatan <span>| Hari Ini</span></h5>
+              <div class="d-flex align-items-center">
+                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                  <i class="bi bi-cash-stack"></i>
                 </div>
+                <div class="ps-3">
+                  <h6>Rp {{ number_format($kpi['pendapatan_hari_ini'], 0, ',', '.') }}</h6>
+                </div>
+              </div>
             </div>
+          </div>
         </div>
         <?php } ?>
 
         <?php if ($kpi['pendapatan_bulan_ini'] !== null) { ?>
-        <div class="col-6 col-xl-3 mb-3">
-            <div class="card kpi-card h-100">
-                <div class="card-body d-flex align-items-center">
-                    <div class="kpi-icon kpi-icon-green">
-                        <i class="bi bi-graph-up-arrow"></i>
-                    </div>
-                    <div class="ms-3 overflow-hidden">
-                        <small class="text-white-50 d-block text-truncate">Pendapatan Bulan Ini</small>
-                        <h4 class="mb-0 text-white fw-bold">Rp {{ number_format($kpi['pendapatan_bulan_ini'], 0, ',', '.') }}</h4>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <div class="card info-card revenue-card">
+            <div class="card-body">
+              <h5 class="card-title">Pendapatan <span>| Bulan Ini</span></h5>
+              <div class="d-flex align-items-center">
+                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                  <i class="bi bi-graph-up-arrow"></i>
                 </div>
+                <div class="ps-3">
+                  <h6>Rp {{ number_format($kpi['pendapatan_bulan_ini'], 0, ',', '.') }}</h6>
+                </div>
+              </div>
             </div>
+          </div>
         </div>
         <?php } ?>
 
         <?php if ($kpi['servis_aktif'] !== null) { ?>
-        <div class="col-6 col-xl-3 mb-3">
-            <div class="card kpi-card h-100">
-                <div class="card-body d-flex align-items-center">
-                    <div class="kpi-icon kpi-icon-blue">
-                        <i class="bi bi-clipboard2-pulse"></i>
-                    </div>
-                    <div class="ms-3 overflow-hidden">
-                        <small class="text-white-50 d-block text-truncate">Servis Aktif</small>
-                        <h4 class="mb-0 text-white fw-bold">{{ $kpi['servis_aktif'] }} Unit</h4>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <div class="card info-card customers-card">
+            <div class="card-body">
+              <h5 class="card-title">Servis Aktif <span>| Unit</span></h5>
+              <div class="d-flex align-items-center">
+                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                  <i class="bi bi-clipboard2-pulse"></i>
                 </div>
+                <div class="ps-3">
+                  <h6>{{ $kpi['servis_aktif'] }}</h6>
+                </div>
+              </div>
             </div>
+          </div>
         </div>
         <?php } ?>
 
         <?php if ($kpi['total_pelanggan'] !== null) { ?>
-        <div class="col-6 col-xl-3 mb-3">
-            <div class="card kpi-card h-100">
-                <div class="card-body d-flex align-items-center">
-                    <div class="kpi-icon kpi-icon-purple">
-                        <i class="bi bi-person-check"></i>
-                    </div>
-                    <div class="ms-3 overflow-hidden">
-                        <small class="text-white-50 d-block text-truncate">Total Pelanggan</small>
-                        <h4 class="mb-0 text-white fw-bold">{{ $kpi['total_pelanggan'] }}</h4>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <div class="card info-card sales-card">
+            <div class="card-body">
+              <h5 class="card-title">Pelanggan <span>| Total</span></h5>
+              <div class="d-flex align-items-center">
+                <div class="card-icon rounded-circle d-flex align-items-center justify-content-center">
+                  <i class="bi bi-people"></i>
                 </div>
+                <div class="ps-3">
+                  <h6>{{ $kpi['total_pelanggan'] }}</h6>
+                </div>
+              </div>
             </div>
+          </div>
         </div>
         <?php } ?>
     </div>
     <?php } ?>
 
-    {{-- Chart Statistik (ApexCharts - NiceAdmin) --}}
-    <?php
-        $adaChart = collect($chartData)->contains(fn ($v) => $v !== null);
-    ?>
+    {{-- Chart Statistik --}}
+    <?php $adaChart = collect($chartData)->contains(fn ($v) => $v !== null); ?>
     <?php if ($adaChart) { ?>
-    <div class="row no-print mb-4">
+    <div class="row">
         <?php if ($chartData['pendapatan_bulanan']) { ?>
-        <div class="col-12 col-lg-8 mb-3">
-            <div class="card h-100">
+        <div class="col-lg-8">
+            <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title"><i class="bi bi-graph-up me-2"></i>Pendapatan 6 Bulan Terakhir</h5>
-                    <p class="text-white-50 small">Total pemasukan dari tabel pembayaran per bulan</p>
+                    <h5 class="card-title">Pendapatan <span>| 6 Bulan Terakhir</span></h5>
                     <div id="chartPendapatan" style="min-height: 300px;"></div>
                 </div>
             </div>
@@ -162,11 +167,10 @@
         <?php } ?>
 
         <?php if ($chartData['status_servis']) { ?>
-        <div class="col-12 col-lg-4 mb-3">
-            <div class="card h-100">
+        <div class="col-lg-4">
+            <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title"><i class="bi bi-pie-chart me-2"></i>Status Servis</h5>
-                    <p class="text-white-50 small">Distribusi antrean kendaraan di bengkel</p>
+                    <h5 class="card-title">Status Servis</h5>
                     <div id="chartStatusServis" style="min-height: 300px;"></div>
                 </div>
             </div>
@@ -174,11 +178,10 @@
         <?php } ?>
 
         <?php if ($chartData['servis_bulanan']) { ?>
-        <div class="col-12 col-lg-6 mb-3">
-            <div class="card h-100">
+        <div class="col-lg-6">
+            <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title"><i class="bi bi-bar-chart me-2"></i>Servis Masuk per Bulan</h5>
-                    <p class="text-white-50 small">Jumlah transaksi servis 6 bulan terakhir</p>
+                    <h5 class="card-title">Servis Masuk <span>| per Bulan</span></h5>
                     <div id="chartServisBulanan" style="min-height: 280px;"></div>
                 </div>
             </div>
@@ -186,11 +189,10 @@
         <?php } ?>
 
         <?php if ($chartData['metode_pembayaran']) { ?>
-        <div class="col-12 col-lg-6 mb-3">
-            <div class="card h-100">
+        <div class="col-lg-6">
+            <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title"><i class="bi bi-credit-card me-2"></i>Pendapatan per Metode Bayar</h5>
-                    <p class="text-white-50 small">Komposisi pemasukan berdasarkan metode pembayaran</p>
+                    <h5 class="card-title">Metode Pembayaran</h5>
                     <div id="chartMetode" style="min-height: 280px;"></div>
                 </div>
             </div>
@@ -198,11 +200,10 @@
         <?php } ?>
 
         <?php if ($chartData['pelanggan_bulanan']) { ?>
-        <div class="col-12 mb-3">
+        <div class="col-12">
             <div class="card">
                 <div class="card-body">
-                    <h5 class="card-title"><i class="bi bi-people me-2"></i>Pelanggan Baru per Bulan</h5>
-                    <p class="text-white-50 small">Pertumbuhan pelanggan terdaftar 6 bulan terakhir</p>
+                    <h5 class="card-title">Pelanggan Baru <span>| per Bulan</span></h5>
                     <div id="chartPelangganBulanan" style="min-height: 280px;"></div>
                 </div>
             </div>
@@ -211,266 +212,257 @@
     </div>
     <?php } ?>
 
-    {{-- Kartu menu cepat, tiap kartu hanya tampil sesuai hak akses role user --}}
-    <div class="row no-print mb-4">
+    {{-- Kartu menu cepat --}}
+    <div class="row">
         <?php if ($canView('pelanggan')) { ?>
-        <div class="col-md-6 col-xl-3 mb-3">
-            <a href="/pelanggan" class="text-decoration-none">
-                <div class="card shadow-sm border-0 border-top border-warning border-3 h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-person fs-1 text-warning"></i>
-                        <h5 class="mt-2 text-white">Data Pelanggan</h5>
-                        <p class="small text-white-50 mb-0">Kelola data pelanggan</p>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <a href="/pelanggan" class="text-decoration-none">
+            <div class="card info-card">
+              <div class="card-body">
+                <h5 class="card-title">Data Pelanggan</h5>
+                <div class="d-flex align-items-center">
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"><i class="bi bi-person"></i></div>
+                  <div class="ps-3"><span class="text-muted small">Kelola data pelanggan</span></div>
                 </div>
-            </a>
+              </div>
+            </div>
+          </a>
         </div>
         <?php } ?>
 
         <?php if ($canView('kendaraan')) { ?>
-        <div class="col-md-6 col-xl-3 mb-3">
-            <a href="/kendaraan" class="text-decoration-none">
-                <div class="card shadow-sm border-0 border-top border-warning border-3 h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-car-front fs-1 text-warning"></i>
-                        <h5 class="mt-2 text-white">Data Kendaraan</h5>
-                        <p class="small text-white-50 mb-0">Kelola data kendaraan</p>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <a href="/kendaraan" class="text-decoration-none">
+            <div class="card info-card">
+              <div class="card-body">
+                <h5 class="card-title">Data Kendaraan</h5>
+                <div class="d-flex align-items-center">
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"><i class="bi bi-car-front"></i></div>
+                  <div class="ps-3"><span class="text-muted small">Kelola data kendaraan</span></div>
                 </div>
-            </a>
+              </div>
+            </div>
+          </a>
         </div>
         <?php } ?>
 
         <?php if ($canView('mekanik')) { ?>
-        <div class="col-md-6 col-xl-3 mb-3">
-            <a href="/mekanik" class="text-decoration-none">
-                <div class="card shadow-sm border-0 border-top border-warning border-3 h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-person-badge fs-1 text-warning"></i>
-                        <h5 class="mt-2 text-white">Data Mekanik</h5>
-                        <p class="small text-white-50 mb-0">Kelola data Mekanik</p>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <a href="/mekanik" class="text-decoration-none">
+            <div class="card info-card">
+              <div class="card-body">
+                <h5 class="card-title">Data Mekanik</h5>
+                <div class="d-flex align-items-center">
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"><i class="bi bi-tools"></i></div>
+                  <div class="ps-3"><span class="text-muted small">Kelola data mekanik</span></div>
                 </div>
-            </a>
+              </div>
+            </div>
+          </a>
         </div>
         <?php } ?>
 
         <?php if ($canView('jasa_servis')) { ?>
-        <div class="col-md-6 col-xl-3 mb-3">
-            <a href="/jasa-servis" class="text-decoration-none">
-                <div class="card shadow-sm border-0 border-top border-warning border-3 h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-wrench-adjustable fs-1 text-warning"></i>
-                        <h5 class="mt-2 text-white">Data Jasa Servis</h5>
-                        <p class="small text-white-50 mb-0">Kelola jenis dan harga jasa</p>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <a href="/jasa-servis" class="text-decoration-none">
+            <div class="card info-card">
+              <div class="card-body">
+                <h5 class="card-title">Jasa Servis</h5>
+                <div class="d-flex align-items-center">
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"><i class="bi bi-wrench-adjustable"></i></div>
+                  <div class="ps-3"><span class="text-muted small">Kelola jenis dan harga jasa</span></div>
                 </div>
-            </a>
+              </div>
+            </div>
+          </a>
         </div>
         <?php } ?>
 
         <?php if ($canView('supplier')) { ?>
-        <div class="col-md-6 col-xl-3 mb-3">
-            <a href="/supplier" class="text-decoration-none">
-                <div class="card shadow-sm border-0 border-top border-warning border-3 h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-truck fs-1 text-warning"></i>
-                        <h5 class="mt-2 text-white">Data Supplier</h5>
-                        <p class="small text-white-50 mb-0">Kelola data supplier</p>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <a href="/supplier" class="text-decoration-none">
+            <div class="card info-card">
+              <div class="card-body">
+                <h5 class="card-title">Supplier</h5>
+                <div class="d-flex align-items-center">
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"><i class="bi bi-truck"></i></div>
+                  <div class="ps-3"><span class="text-muted small">Kelola data supplier</span></div>
                 </div>
-            </a>
+              </div>
+            </div>
+          </a>
         </div>
         <?php } ?>
 
         <?php if ($canView('servis')) { ?>
-        <div class="col-md-6 col-xl-3 mb-3">
-            <a href="/servis" class="text-decoration-none">
-                <div class="card shadow-sm border-0 border-top border-warning border-3 h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-cart-check fs-1 text-warning"></i>
-                        <h5 class="mt-2 text-white">Transaksi Servis</h5>
-                        <p class="small text-white-50 mb-0">Kelola transaksi bengkel</p>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <a href="/servis" class="text-decoration-none">
+            <div class="card info-card">
+              <div class="card-body">
+                <h5 class="card-title">Transaksi Servis</h5>
+                <div class="d-flex align-items-center">
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"><i class="bi bi-cart-check"></i></div>
+                  <div class="ps-3"><span class="text-muted small">Kelola transaksi bengkel</span></div>
                 </div>
-            </a>
+              </div>
+            </div>
+          </a>
         </div>
         <?php } ?>
 
         <?php if ($canView('pembayaran')) { ?>
-        <div class="col-md-6 col-xl-3 mb-3">
-            <a href="/pembayaran" class="text-decoration-none">
-                <div class="card shadow-sm border-0 border-top border-warning border-3 h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-cash-stack fs-1 text-warning"></i>
-                        <h5 class="mt-2 text-white">Pembayaran</h5>
-                        <p class="small text-white-50 mb-0">Kelola pembayaran servis</p>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <a href="/pembayaran" class="text-decoration-none">
+            <div class="card info-card">
+              <div class="card-body">
+                <h5 class="card-title">Pembayaran</h5>
+                <div class="d-flex align-items-center">
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"><i class="bi bi-cash-stack"></i></div>
+                  <div class="ps-3"><span class="text-muted small">Kelola pembayaran servis</span></div>
                 </div>
-            </a>
+              </div>
+            </div>
+          </a>
         </div>
         <?php } ?>
 
         <?php if ($canView('laporan_servis')) { ?>
-        <div class="col-md-6 col-xl-3 mb-3">
-            <a href="/laporan-servis" class="text-decoration-none">
-                <div class="card shadow-sm border-0 border-top border-warning border-3 h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-file-earmark-text fs-1 text-warning"></i>
-                        <h5 class="mt-2 text-white">Laporan Servis</h5>
-                        <p class="small text-white-50 mb-0">Lihat laporan transaksi servis</p>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <a href="/laporan-servis" class="text-decoration-none">
+            <div class="card info-card">
+              <div class="card-body">
+                <h5 class="card-title">Laporan Servis</h5>
+                <div class="d-flex align-items-center">
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"><i class="bi bi-file-earmark-text"></i></div>
+                  <div class="ps-3"><span class="text-muted small">Lihat laporan servis</span></div>
                 </div>
-            </a>
+              </div>
+            </div>
+          </a>
         </div>
         <?php } ?>
 
         <?php if ($canView('laporan_pendapatan')) { ?>
-        <div class="col-md-6 col-xl-3 mb-3">
-            <a href="/laporan-pendapatan" class="text-decoration-none">
-                <div class="card shadow-sm border-0 border-top border-warning border-3 h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-bar-chart fs-1 text-warning"></i>
-                        <h5 class="mt-2 text-white">Laporan Pendapatan</h5>
-                        <p class="small text-white-50 mb-0">Lihat laporan pendapatan</p>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <a href="/laporan-pendapatan" class="text-decoration-none">
+            <div class="card info-card">
+              <div class="card-body">
+                <h5 class="card-title">Laporan Pendapatan</h5>
+                <div class="d-flex align-items-center">
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"><i class="bi bi-bar-chart"></i></div>
+                  <div class="ps-3"><span class="text-muted small">Lihat laporan pendapatan</span></div>
                 </div>
-            </a>
+              </div>
+            </div>
+          </a>
         </div>
         <?php } ?>
 
         <?php if ($canView('stok_barang')) { ?>
-        <div class="col-md-6 col-xl-3 mb-3">
-            <a href="/stok-barang" class="text-decoration-none">
-                <div class="card shadow-sm border-0 border-top border-warning border-3 h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-box-seam fs-1 text-warning"></i>
-                        <h5 class="mt-2 text-white">Stok Barang</h5>
-                        <p class="small text-white-50 mb-0">Kelola stok barang</p>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <a href="/stok-barang" class="text-decoration-none">
+            <div class="card info-card">
+              <div class="card-body">
+                <h5 class="card-title">Stok Barang</h5>
+                <div class="d-flex align-items-center">
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"><i class="bi bi-box-seam"></i></div>
+                  <div class="ps-3"><span class="text-muted small">Kelola stok barang</span></div>
                 </div>
-            </a>
+              </div>
+            </div>
+          </a>
         </div>
         <?php } ?>
 
         <?php if ($canView('pengguna')) { ?>
-        <div class="col-md-6 col-xl-3 mb-3">
-            <a href="/pengguna" class="text-decoration-none">
-                <div class="card shadow-sm border-0 border-top border-warning border-3 h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-people fs-1 text-warning"></i>
-                        <h5 class="mt-2 text-white">Manajemen Pengguna</h5>
-                        <p class="small text-white-50 mb-0">Kelola akun pengguna</p>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <a href="/pengguna" class="text-decoration-none">
+            <div class="card info-card">
+              <div class="card-body">
+                <h5 class="card-title">Manajemen Pengguna</h5>
+                <div class="d-flex align-items-center">
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"><i class="bi bi-people"></i></div>
+                  <div class="ps-3"><span class="text-muted small">Kelola akun pengguna</span></div>
                 </div>
-            </a>
+              </div>
+            </div>
+          </a>
         </div>
         <?php } ?>
 
-        <div class="col-md-6 col-xl-3 mb-3">
-            <a href="/profil" class="text-decoration-none">
-                <div class="card shadow-sm border-0 border-top border-warning border-3 h-100">
-                    <div class="card-body text-center">
-                        <i class="bi bi-gear fs-1 text-warning"></i>
-                        <h5 class="mt-2 text-white">Pengaturan Profil</h5>
-                        <p class="small text-white-50 mb-0">Kelola profil akun</p>
-                    </div>
+        <div class="col-xxl-3 col-md-6">
+          <a href="/profil" class="text-decoration-none">
+            <div class="card info-card">
+              <div class="card-body">
+                <h5 class="card-title">Profil</h5>
+                <div class="d-flex align-items-center">
+                  <div class="card-icon rounded-circle d-flex align-items-center justify-content-center"><i class="bi bi-gear"></i></div>
+                  <div class="ps-3"><span class="text-muted small">Kelola profil akun</span></div>
                 </div>
-            </a>
+              </div>
+            </div>
+          </a>
         </div>
     </div>
+    </section>
 
     {{-- Inisialisasi chart ApexCharts --}}
     @if ($adaChart)
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const chartData = @json($chartData);
-            const baseOptions = {
-                chart: {
-                    background: 'transparent',
-                    foreColor: '#cbd5e1',
-                    toolbar: { show: false },
-                    fontFamily: 'Plus Jakarta Sans, sans-serif'
-                },
-                theme: { mode: 'dark' },
-                tooltip: { theme: 'dark' }
-            };
             const rupiah = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 });
 
-            //----- Area chart: Pendapatan 6 bulan
             if (chartData.pendapatan_bulanan && document.querySelector('#chartPendapatan')) {
                 new ApexCharts(document.querySelector('#chartPendapatan'), {
-                    ...baseOptions,
-                    chart: { ...baseOptions.chart, type: 'area', height: 300, zoom: { enabled: false } },
+                    chart: { type: 'area', height: 300, toolbar: { show: false } },
                     series: [{ name: 'Pendapatan', data: chartData.pendapatan_bulanan.series[0] }],
-                    xaxis: { categories: chartData.pendapatan_bulanan.labels, axisBorder: { show: false }, axisTicks: { show: false } },
+                    xaxis: { categories: chartData.pendapatan_bulanan.labels },
                     yaxis: { labels: { formatter: v => 'Rp ' + new Intl.NumberFormat('id-ID').format(v) } },
                     dataLabels: { enabled: false },
-                    stroke: { curve: 'smooth', width: 3, colors: ['#f59e0b'] },
-                    fill: {
-                        type: 'gradient',
-                        gradient: { shadeIntensity: 1, opacityFrom: 0.45, opacityTo: 0.05, stops: [0, 90, 100] }
-                    },
-                    colors: ['#f59e0b']
+                    stroke: { curve: 'smooth', width: 2 },
+                    colors: ['#4154f1']
                 }).render();
             }
 
-            //----- Donut: Status servis
             if (chartData.status_servis && document.querySelector('#chartStatusServis')) {
                 new ApexCharts(document.querySelector('#chartStatusServis'), {
-                    ...baseOptions,
-                    chart: { ...baseOptions.chart, type: 'donut', height: 300 },
+                    chart: { type: 'donut', height: 300 },
                     series: chartData.status_servis.series,
                     labels: chartData.status_servis.labels,
-                    colors: ['#f59e0b', '#3b82f6', '#10b981', '#8b5cf6', '#ef4444'],
-                    legend: { position: 'bottom', fontSize: '12px' },
-                    dataLabels: { enabled: false },
-                    plotOptions: { pie: { donut: { size: '65%' } } }
+                    colors: ['#ffc107', '#0dcaf0', '#198754', '#4154f1', '#dc3545'],
+                    legend: { position: 'bottom' }
                 }).render();
             }
 
-            //----- Bar: Servis masuk per bulan
             if (chartData.servis_bulanan && document.querySelector('#chartServisBulanan')) {
                 new ApexCharts(document.querySelector('#chartServisBulanan'), {
-                    ...baseOptions,
-                    chart: { ...baseOptions.chart, type: 'bar', height: 280, toolbar: { show: false } },
+                    chart: { type: 'bar', height: 280, toolbar: { show: false } },
                     series: [{ name: 'Servis', data: chartData.servis_bulanan.series[0] }],
-                    xaxis: { categories: chartData.servis_bulanan.labels, axisBorder: { show: false }, axisTicks: { show: false } },
-                    yaxis: { labels: { formatter: v => Math.round(v) }, forceNiceScale: true },
+                    xaxis: { categories: chartData.servis_bulanan.labels },
                     dataLabels: { enabled: false },
-                    plotOptions: { bar: { borderRadius: 6, columnWidth: '55%' } },
-                    colors: ['#22d3ee'],
-                    fill: { type: 'gradient', gradient: { shade: 'light', type: 'vertical', opacityFrom: 0.9, opacityTo: 0.4 } }
+                    colors: ['#2eca6a']
                 }).render();
             }
 
-            //----- Donut: Pendapatan per metode pembayaran
             if (chartData.metode_pembayaran && document.querySelector('#chartMetode')) {
                 new ApexCharts(document.querySelector('#chartMetode'), {
-                    ...baseOptions,
-                    chart: { ...baseOptions.chart, type: 'donut', height: 280 },
+                    chart: { type: 'donut', height: 280 },
                     series: chartData.metode_pembayaran.series,
                     labels: chartData.metode_pembayaran.labels,
-                    colors: ['#10b981', '#3b82f6', '#8b5cf6', '#f97316', '#ef4444'],
-                    legend: { position: 'bottom', fontSize: '12px' },
-                    dataLabels: { enabled: false },
-                    plotOptions: { pie: { donut: { size: '65%' } } },
+                    colors: ['#198754', '#0d6efd', '#6f42c1', '#fd7e14', '#dc3545'],
+                    legend: { position: 'bottom' },
                     tooltip: { y: { formatter: v => rupiah.format(v) } }
                 }).render();
             }
 
-            //----- Bar: Pelanggan baru per bulan
             if (chartData.pelanggan_bulanan && document.querySelector('#chartPelangganBulanan')) {
                 new ApexCharts(document.querySelector('#chartPelangganBulanan'), {
-                    ...baseOptions,
-                    chart: { ...baseOptions.chart, type: 'bar', height: 280, toolbar: { show: false } },
+                    chart: { type: 'bar', height: 280, toolbar: { show: false } },
                     series: [{ name: 'Pelanggan', data: chartData.pelanggan_bulanan.series[0] }],
-                    xaxis: { categories: chartData.pelanggan_bulanan.labels, axisBorder: { show: false }, axisTicks: { show: false } },
-                    yaxis: { labels: { formatter: v => Math.round(v) }, forceNiceScale: true },
+                    xaxis: { categories: chartData.pelanggan_bulanan.labels },
                     dataLabels: { enabled: false },
-                    plotOptions: { bar: { borderRadius: 6, columnWidth: '55%' } },
-                    colors: ['#a855f7'],
-                    fill: { type: 'gradient', gradient: { shade: 'light', type: 'vertical', opacityFrom: 0.9, opacityTo: 0.4 } }
+                    colors: ['#ff771d']
                 }).render();
             }
         });

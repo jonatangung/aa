@@ -3,8 +3,8 @@
 @section('content')
 {{-- Halaman form edit pengguna. Data $row dikirim dari PenggunaController method editPengguna(). Data dikirim ke method updatePengguna() --}}
 
-    <div class="card shadow-sm border-0 border-top border-warning border-3">
-        <div class="card-header bg-white py-3">
+    <div class="card shadow-sm">
+        <div class="card-header">
             <h5 class="card-title mb-0">Edit Pengguna</h5>
         </div>
 
@@ -53,8 +53,8 @@
                 </div>
 
                 <div class="col-12 d-flex gap-2 mt-2">
-                    <button class="btn btn-warning rounded-pill" type="submit"><i class="bi bi-check-lg-circle"></i> Perbarui</button>
-                    <a href="/pengguna" class="btn btn-outline-secondary rounded-pill"><i class="bi bi-arrow-left"></i> Kembali</a>
+                    <button class="btn btn-warning" type="submit"><i class="bi bi-check-lg-circle"></i> Perbarui</button>
+                    <a href="/pengguna" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Kembali</a>
                 </div>
             </form>
         </div>
